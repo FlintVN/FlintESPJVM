@@ -24,6 +24,7 @@ set(FLINTJVM_SRCS
     "../../../flintjvm/vm/src/flint_java_class_dict_node.cpp"
     "../../../flintjvm/vm/src/flint_java_string_dict_node.cpp"
     "../../../flintjvm/vm/src/flint_native_interface.cpp"
+    "../../../flintjvm/vm/src/flint_zip_class_entry_cache.cpp"
 
     "../../../flintjvm/impl/src/fatfs_system_io_api.cpp"
     "../../../flintjvm/impl/src/lwip_system_net_api.cpp"

@@ -6,8 +6,6 @@
 #include "esp_heap_caps.h"
 #include "../heap_private.h"
 #include "flint_system_api.h"
-#include "flint_file_reader.h"
-#include "flint_zip_file_reader.h"
 
 void *FlintAPI::System::malloc(uint32_t size) {
     return ::malloc(size);
@@ -53,21 +51,4 @@ const char *FlintAPI::System::getClassPath(uint32_t index) {
     if (index < LENGTH(jars))
         return jars[index];
     return NULL;
-}
-
-bool FlintAPI::System::openClassFile(FExec *ctx, const char *clsName, uint16_t length, FileReader *reader) {
-    if (length == 0xFFFF) length = strlen(clsName);
-    for (uint32_t i = 0; true; i++) {
-        const char *jar = FlintAPI::System::getClassPath(i);
-        if (jar == NULL) break;
-        ZipFileReader zip(ctx, jar);
-        if (zip.open()) {
-            if (zip.openClassFileEntry(clsName, length)) {
-                memcpy((void *)reader, (void *)&zip, sizeof(FileReader));
-                return true;
-            }
-            zip.close();
-        }
-    }
-    return false;
 }
