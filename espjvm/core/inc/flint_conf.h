@@ -6,9 +6,6 @@
 #include <sys/socket.h> /* Workaround for IPV6_UNICAST_HOPS */
 #include "flint_common.h"
 
-#define KILO_BYTE(_value)                       ((_value) * 1024)
-#define MEGA_BYTE(_value)                       ((_value) * KILO_BYTE(1024))
-
 #if CONFIG_IDF_TARGET_ESP32
     #define FLINT_VARIANT_NAME                  "ESP32 FlintJVM"
 #elif CONFIG_IDF_TARGET_ESP32C2
